@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import '../widgets/feature_tile.dart';
 import '../widgets/section_title.dart';
+import 'stroke_analysis_screen.dart';
+import 'movement_lab_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({
@@ -97,16 +99,32 @@ class HomeScreen extends StatelessWidget {
             subtitle: 'Record and review your serve',
             onTap: onOpenServeLab,
           ),
-          const FeatureTile(
-            icon: Icons.sports_tennis,
-            title: 'Stroke Analysis',
-            subtitle: 'A future home for technique insights',
-          ),
-          const FeatureTile(
-            icon: Icons.directions_run,
-            title: 'Movement Lab',
-            subtitle: 'Track agility and court movement',
-          ),
+          FeatureTile(
+  icon: Icons.sports_tennis,
+  title: 'Stroke Analysis',
+  subtitle: 'Analyze your tennis stroke technique',
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const StrokeAnalysisScreen(),
+      ),
+    );
+  },
+),
+FeatureTile(
+  icon: Icons.directions_run,
+  title: 'Movement Lab',
+  subtitle: 'Track agility and court movement',
+  onTap: () {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const MovementLabScreen(),
+      ),
+    );
+  },
+),
           const SizedBox(height: 12),
           const Text(
             'TENNIS IQ • TRAIN WITH PURPOSE',
