@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
 import 'screens/serve_lab_screen.dart';
@@ -16,6 +17,7 @@ class TennisIQApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const accent = Color(0xFFC8F169);
+
     return MaterialApp(
       title: 'Tennis IQ',
       debugShowCheckedModeBanner: false,
@@ -50,15 +52,27 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int index = 0;
 
-  final pages = const [
-    HomeScreen(),
-    ServeLabScreen(),
-    TrainingScreen(),
-    StatisticsScreen(),
-    ProfileScreen(),
+  late final List<Widget> pages = [
+    HomeScreen(
+      onOpenServeLab: () {
+        setState(() {
+          index = 1;
+        });
+      },
+    ),
+    const ServeLabScreen(),
+    const TrainingScreen(),
+    const StatisticsScreen(),
+    const ProfileScreen(),
   ];
 
-  final titles = const ['Tennis IQ', 'Serve Lab', 'Training', 'Statistics', 'Profile'];
+  final titles = const [
+    'Tennis IQ',
+    'Serve Lab',
+    'Training',
+    'Statistics',
+    'Profile',
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -66,24 +80,54 @@ class _AppShellState extends State<AppShell> {
       appBar: AppBar(
         title: Row(
           children: [
-            const Icon(Icons.sports_tennis, color: Color(0xFFC8F169)),
+            const Icon(
+              Icons.sports_tennis,
+              color: Color(0xFFC8F169),
+            ),
             const SizedBox(width: 9),
-            Text(titles[index], style: const TextStyle(fontWeight: FontWeight.w800)),
+            Text(
+              titles[index],
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
           ],
         ),
       ),
-      body: IndexedStack(index: index, children: pages),
+      body: IndexedStack(
+        index: index,
+        children: pages,
+      ),
       bottomNavigationBar: NavigationBar(
         backgroundColor: const Color(0xFF12221B),
         indicatorColor: const Color(0xFFC8F169),
         selectedIndex: index,
-        onDestinationSelected: (value) => setState(() => index = value),
+        onDestinationSelected: (value) {
+          setState(() {
+            index = value;
+          });
+        },
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.videocam_outlined), selectedIcon: Icon(Icons.videocam), label: 'Analyze'),
-          NavigationDestination(icon: Icon(Icons.fitness_center_outlined), label: 'Training'),
-          NavigationDestination(icon: Icon(Icons.insights_outlined), label: 'Stats'),
-          NavigationDestination(icon: Icon(Icons.person_outline), label: 'Profile'),
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.videocam_outlined),
+            selectedIcon: Icon(Icons.videocam),
+            label: 'Analyze',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.fitness_center_outlined),
+            label: 'Training',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.insights_outlined),
+            label: 'Stats',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            label: 'Profile',
+          ),
         ],
       ),
     );
