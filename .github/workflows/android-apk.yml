@@ -28,6 +28,9 @@ jobs:
       - name: Generate Android platform
         run: flutter create --platforms=android --org com.tennisiq .
 
+      - name: Remove generated sample test
+        run: rm -f test/widget_test.dart
+
       - name: Add camera permission
         run: |
           sed -i '/<application/i\    <uses-permission android:name="android.permission.CAMERA" />' android/app/src/main/AndroidManifest.xml
