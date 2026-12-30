@@ -1,9 +1,9 @@
 
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:video_player/video_player.dart';
+
+import '../video_controller_factory.dart';
 
 class StrokeAnalysisScreen extends StatefulWidget {
   const StrokeAnalysisScreen({super.key});
@@ -31,9 +31,7 @@ class _StrokeAnalysisScreenState extends State<StrokeAnalysisScreen> {
         _isLoading = true;
       });
 
-      final newController = VideoPlayerController.file(
-        File(video.path),
-      );
+      final newController = createVideoController(video.path);
 
       await newController.initialize();
 
@@ -43,6 +41,7 @@ class _StrokeAnalysisScreenState extends State<StrokeAnalysisScreen> {
       }
 
       final oldController = _videoController;
+
       setState(() {
         _videoController = newController;
         _isLoading = false;
@@ -57,7 +56,9 @@ class _StrokeAnalysisScreenState extends State<StrokeAnalysisScreen> {
       });
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal membuka video: $e')),
+        SnackBar(
+          content: Text('Gagal membuka video: $e'),
+        ),
       );
     }
   }
@@ -98,7 +99,6 @@ class _StrokeAnalysisScreenState extends State<StrokeAnalysisScreen> {
             style: TextStyle(color: Colors.white60),
           ),
           const SizedBox(height: 28),
-
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
@@ -127,7 +127,6 @@ class _StrokeAnalysisScreenState extends State<StrokeAnalysisScreen> {
                   style: TextStyle(color: Colors.white60),
                 ),
                 const SizedBox(height: 20),
-
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton.icon(
@@ -141,7 +140,6 @@ class _StrokeAnalysisScreenState extends State<StrokeAnalysisScreen> {
                     ),
                   ),
                 ),
-
                 if (_isLoading) ...[
                   const SizedBox(height: 20),
                   const CircularProgressIndicator(),
@@ -149,7 +147,6 @@ class _StrokeAnalysisScreenState extends State<StrokeAnalysisScreen> {
               ],
             ),
           ),
-
           if (controller != null &&
               controller.value.isInitialized) ...[
             const SizedBox(height: 24),
