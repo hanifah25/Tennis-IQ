@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:file_picker_android/file_picker_android.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
@@ -20,7 +20,8 @@ class _StrokeAnalysisScreenState
   bool isLoading = true;
   String? errorMessage;
 
-  final ImagePicker imagePicker = ImagePicker();
+  final FilePickerAndroid filePicker =
+      FilePickerAndroid();
 
   static const String spaceUrl =
       'https://hanifah-tennis-iq-ai.hf.space';
@@ -70,17 +71,23 @@ class _StrokeAnalysisScreenState
       final androidController =
           controller.platform as AndroidWebViewController;
 
+      await androidController.setAllowFileAccess(true);
+      await androidController.setAllowContentAccess(true);
+
       await androidController.setOnShowFileSelector(
         (params) async {
-          final selectedVideo = await imagePicker.pickVideo(
-            source: ImageSource.gallery,
-          );
+          try {
+            final selectedFiles = await filePicker.pickFile(
+              openMultiple:
+                  params.mode == FileSelectorMode.openMultiple,
+              acceptTypes: params.acceptTypes,
+            );
 
-          if (selectedVideo == null) {
+            return selectedFiles;
+          } catch (e) {
+            debugPrint('File picker error: $e');
             return <String>[];
           }
-
-          return <String>[selectedVideo.path];
         },
       );
     }
@@ -132,12 +139,14 @@ class _StrokeAnalysisScreenState
             child: Stack(
               children: [
                 WebViewWidget(controller: controller),
+
                 if (isLoading)
                   const Center(
                     child: CircularProgressIndicator(
                       color: Color(0xFFC8F169),
                     ),
                   ),
+
                 if (errorMessage != null)
                   Center(
                     child: Padding(
