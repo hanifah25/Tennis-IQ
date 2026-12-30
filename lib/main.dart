@@ -1,6 +1,4 @@
 
-import 'screens/stroke_analysis_screen.dart';
-import 'screens/movement_lab_screen.dart';
 import 'package:flutter/material.dart';
 import 'screens/home_screen.dart';
 import 'screens/serve_lab_screen.dart';
