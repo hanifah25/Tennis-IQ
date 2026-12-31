@@ -22,8 +22,8 @@ class _StrokeAnalysisScreenState
 
   final ImagePicker imagePicker = ImagePicker();
 
-  static const String spaceUrl =
-      'https://huggingface.co/spaces/Hanifah/tennis-iq-ai';
+static const String spaceUrl =
+    'https://hanifah-tennis-iq-ai.hf.space';
 
   @override
   void initState() {
