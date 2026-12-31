@@ -119,127 +119,127 @@ return selectedFiles;
     await controller.loadRequest(Uri.parse(spaceUrl));
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Column(
-        children: [
-          
-Container(
-  width: double.infinity,
-  padding: const EdgeInsets.symmetric(
-    horizontal: 16,
-    vertical: 10,
-  ),
-  color: const Color(0xFF14271F),
-  child: Row(
-    children: [
-      Expanded(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(
-              'TENNIS IQ • AI ANALYSIS',
-              style: TextStyle(
-                color: Color(0xFFC8F169),
-                fontSize: 10,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            const SizedBox(height: 3),
-            const Text(
-              'Stroke Analysis',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 19,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-            const SizedBox(height: 2),
-            const Text(
-              'Powered by Tennis IQ AI v4.0',
-              style: TextStyle(
-                color: Colors.white60,
-                fontSize: 10,
-              ),
-            ),
-          ],
-        ),
-      ),
-      Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: const Color(0xFF263D30),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: const Icon(
-          Icons.analytics_outlined,
-          color: Color(0xFFC8F169),
-          size: 23,
-        ),
-      ),
-    ],
-  ),
-),
-
-
-          Expanded(
-            child: Stack(
-              children: [
-                WebViewWidget(
-                  controller: controller,
-                ),
-
-                if (isLoading)
-                  const Center(
-                    child: CircularProgressIndicator(
-                      color: Color(0xFFC8F169),
-                    ),
-                  ),
-
-                if (errorMessage != null)
-                  Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.wifi_off,
-                            color: Colors.redAccent,
-                            size: 45,
-                          ),
-                          const SizedBox(height: 12),
-                          const Text(
-                            'Unable to load Tennis IQ AI',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            errorMessage!,
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 16),
-                          ElevatedButton(
-                            onPressed: () {
-                              controller.reload();
-                            },
-                            child: const Text('Try Again'),
-                          ),
-                        ],
+  
+@override
+Widget build(BuildContext context) {
+  return SafeArea(
+    child: Column(
+      children: [
+        // HEADER UTAMA
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 8,
+          ),
+          color: const Color(0xFF14271F),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text(
+                      'TENNIS IQ • AI ANALYSIS',
+                      style: TextStyle(
+                        color: Color(0xFFC8F169),
+                        fontSize: 10,
+                        letterSpacing: 1.1,
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
-                  ),
-              ],
-            ),
+                    const SizedBox(height: 2),
+                    const Text(
+                      'Stroke Analysis',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 17,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF263D30),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: const Icon(
+                  Icons.analytics_outlined,
+                  color: Color(0xFFC8F169),
+                  size: 21,
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
-    );
-  }
+        ),
+
+        // HALAMAN ANALISIS
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return SizedBox(
+                width: constraints.maxWidth,
+                height: constraints.maxHeight,
+                child: Stack(
+                  children: [
+                    WebViewWidget(
+                      controller: controller,
+                    ),
+
+                    if (isLoading)
+                      const Center(
+                        child: CircularProgressIndicator(
+                          color: Color(0xFFC8F169),
+                        ),
+                      ),
+
+                    if (errorMessage != null)
+                      Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(20),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                Icons.wifi_off,
+                                color: Colors.redAccent,
+                                size: 45,
+                              ),
+                              const SizedBox(height: 12),
+                              const Text(
+                                'Unable to load Tennis IQ AI',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                errorMessage!,
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 16),
+                              ElevatedButton(
+                                onPressed: () {
+                                  controller.reload();
+                                },
+                                child: const Text('Try Again'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    ),
+  );
 }
