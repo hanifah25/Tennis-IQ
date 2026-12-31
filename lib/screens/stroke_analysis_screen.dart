@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:file_picker_android/file_picker_android.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
@@ -20,7 +20,7 @@ class _StrokeAnalysisScreenState
   bool isLoading = true;
   String? errorMessage;
 
-  final ImagePicker imagePicker = ImagePicker();
+ final FilePickerAndroid filePickerAndroid = FilePickerAndroid();
 
 static const String spaceUrl =
     'https://hanifah-tennis-iq-ai.hf.space';
@@ -74,18 +74,22 @@ static const String spaceUrl =
       await androidController.setAllowContentAccess(true);
 
       await androidController.setOnShowFileSelector(
-        (params) async {
-          final selectedVideo = await imagePicker.pickVideo(
-            source: ImageSource.gallery,
-          );
+  (params) async {
+    if (params.mode == FileSelectorMode.save) {
+      return <String>[];
+    }
 
-          if (selectedVideo == null) {
-            return <String>[];
-          }
+    final selectedFiles = await filePickerAndroid.pickFile(
+      openMultiple:
+          params.mode == FileSelectorMode.openMultiple,
+      acceptTypes: params.acceptTypes.isEmpty
+          ? ['video/*']
+          : params.acceptTypes,
+    );
 
-          return <String>[selectedVideo.path];
-        },
-      );
+    return selectedFiles;
+  },
+);
     }
 
     await controller.loadRequest(Uri.parse(spaceUrl));
