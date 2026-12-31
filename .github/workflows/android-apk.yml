@@ -31,8 +31,9 @@ jobs:
       - name: Remove generated sample test
         run: rm -f test/widget_test.dart
 
-      - name: Add camera permission
+      - name: Add Android permissions
         run: |
+          sed -i '/<application/i\    <uses-permission android:name="android.permission.INTERNET" />' android/app/src/main/AndroidManifest.xml
           sed -i '/<application/i\    <uses-permission android:name="android.permission.CAMERA" />' android/app/src/main/AndroidManifest.xml
 
       - name: Install dependencies
