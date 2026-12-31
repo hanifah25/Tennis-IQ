@@ -17,7 +17,7 @@ dependencies:
   http: ^1.2.2
   webview_flutter: ^4.14.1
   webview_flutter_android: ^4.10.11
-  file_picker_android: ^1.0.1
+  file_picker_android: ^1.0.2
 
 dev_dependencies:
   flutter_test:
