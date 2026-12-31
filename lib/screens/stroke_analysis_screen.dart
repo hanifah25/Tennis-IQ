@@ -124,41 +124,67 @@ return selectedFiles;
     return SafeArea(
       child: Column(
         children: [
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            color: const Color(0xFF14271F),
-            child: const Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'STROKE ANALYSIS',
-                  style: TextStyle(
-                    color: Color(0xFFC8F169),
-                    letterSpacing: 2,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                SizedBox(height: 8),
-                Text(
-                  'Analyze your technique.',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                SizedBox(height: 5),
-                Text(
-                  'Powered by Tennis IQ AI v4.0',
-                  style: TextStyle(
-                    color: Colors.white60,
-                    fontSize: 13,
-                  ),
-                ),
-              ],
+          
+Container(
+  width: double.infinity,
+  padding: const EdgeInsets.symmetric(
+    horizontal: 16,
+    vertical: 10,
+  ),
+  color: const Color(0xFF14271F),
+  child: Row(
+    children: [
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'TENNIS IQ • AI ANALYSIS',
+              style: TextStyle(
+                color: Color(0xFFC8F169),
+                fontSize: 10,
+                letterSpacing: 1.2,
+                fontWeight: FontWeight.w800,
+              ),
             ),
-          ),
+            const SizedBox(height: 3),
+            const Text(
+              'Stroke Analysis',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 19,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 2),
+            const Text(
+              'Powered by Tennis IQ AI v4.0',
+              style: TextStyle(
+                color: Colors.white60,
+                fontSize: 10,
+              ),
+            ),
+          ],
+        ),
+      ),
+      Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: const Color(0xFF263D30),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: const Icon(
+          Icons.analytics_outlined,
+          color: Color(0xFFC8F169),
+          size: 23,
+        ),
+      ),
+    ],
+  ),
+),
+
 
           Expanded(
             child: Stack(
