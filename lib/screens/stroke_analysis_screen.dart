@@ -37,7 +37,6 @@ static const String spaceUrl =
     await controller.setJavaScriptMode(
       JavaScriptMode.unrestricted,
     );
-    await controller.setTextZoom(100);
 
     await controller.setNavigationDelegate(
       NavigationDelegate(
