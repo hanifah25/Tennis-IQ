@@ -74,22 +74,63 @@ class _StrokeAnalysisScreenState
       await androidController.setAllowFileAccess(true);
       await androidController.setAllowContentAccess(true);
 
-      await androidController.setOnShowFileSelector(
-        (params) async {
-          try {
-            final selectedFiles = await filePicker.pickFile(
-              openMultiple:
-                  params.mode == FileSelectorMode.openMultiple,
-              acceptTypes: params.acceptTypes,
-            );
+      
+await androidController.setOnShowFileSelector(
+  (params) async {
+    if (params.mode == FileSelectorMode.save) {
+      return <String>[];
+    }
 
-            return selectedFiles;
-          } catch (e) {
-            debugPrint('File picker error: $e');
-            return <String>[];
-          }
-        },
+    try {
+      final selectedFiles =
+          await filePickerAndroid.pickFile(
+        openMultiple:
+            params.mode == FileSelectorMode.openMultiple,
+        acceptTypes: ['video/*'],
       );
+
+      debugPrint(
+        'TENNIS IQ SELECTED FILES: $selectedFiles',
+      );
+
+      if (selectedFiles.isEmpty) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Video belum berhasil dipilih.'),
+            ),
+          );
+        }
+        return <String>[];
+      }
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              '${selectedFiles.length} file berhasil dipilih.',
+            ),
+          ),
+        );
+      }
+
+      return selectedFiles;
+    } catch (e) {
+      debugPrint('TENNIS IQ UPLOAD ERROR: $e');
+
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Upload error: $e'),
+          ),
+        );
+      }
+
+      return <String>[];
+    }
+  },
+);
+
     }
 
     await controller.loadRequest(Uri.parse(spaceUrl));
