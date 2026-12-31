@@ -37,6 +37,7 @@ static const String spaceUrl =
     await controller.setJavaScriptMode(
       JavaScriptMode.unrestricted,
     );
+    await controller.setTextZoom(100);
 
     await controller.setNavigationDelegate(
       NavigationDelegate(
@@ -48,13 +49,28 @@ static const String spaceUrl =
             });
           }
         },
-        onPageFinished: (url) {
-          if (mounted) {
-            setState(() {
-              isLoading = false;
-            });
-          }
-        },
+        onPageFinished: (url) async {
+  await controller.runJavaScript("""
+    let viewport = document.querySelector(
+      'meta[name="viewport"]'
+    );
+
+    if (!viewport) {
+      viewport = document.createElement('meta');
+      viewport.name = 'viewport';
+      document.head.appendChild(viewport);
+    }
+
+    viewport.content =
+      'width=device-width, initial-scale=1.0';
+  """);
+
+  if (mounted) {
+    setState(() {
+      isLoading = false;
+    });
+  }
+},
         onWebResourceError: (error) {
           if (mounted && error.isForMainFrame == true) {
             setState(() {
