@@ -83,7 +83,7 @@ await androidController.setOnShowFileSelector(
 
     try {
       final selectedFiles =
-          await filePickerAndroid.pickFile(
+    await filePicker.pickFile(
         openMultiple:
             params.mode == FileSelectorMode.openMultiple,
         acceptTypes: ['video/*'],
