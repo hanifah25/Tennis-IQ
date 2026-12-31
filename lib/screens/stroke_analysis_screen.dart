@@ -80,14 +80,38 @@ static const String spaceUrl =
     }
 
     final selectedFiles = await filePickerAndroid.pickFile(
-      openMultiple:
-          params.mode == FileSelectorMode.openMultiple,
-      acceptTypes: params.acceptTypes.isEmpty
-          ? ['video/*']
-          : params.acceptTypes,
-    );
+  openMultiple:
+      params.mode == FileSelectorMode.openMultiple,
+  acceptTypes: ['video/*'],
+);
 
-    return selectedFiles;
+debugPrint('TENNIS IQ FILE RESULT: $selectedFiles');
+
+if (selectedFiles.isNotEmpty) {
+  final firstFile = selectedFiles.first;
+  final fileUri = Uri.tryParse(firstFile);
+  final scheme = fileUri?.scheme ?? 'unknown';
+
+  if (mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          'File diterima. Format alamat: $scheme',
+        ),
+      ),
+    );
+  }
+} else {
+  if (mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Tidak ada alamat file yang diterima.'),
+      ),
+    );
+  }
+}
+
+return selectedFiles;
   },
 );
     }
